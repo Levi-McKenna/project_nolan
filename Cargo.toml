@@ -2,3 +2,11 @@
 resolver = "3"
 members = ["encrypt"]
 
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Levi McKenna", "Ashton Jackson"]
+year = "2026"
+description = "Interactive and easy to use VPN to satisfy LAN requirements."
+repository = "https://github.com/Levi-McKenna/project_nolan"
+license = "GPL-3.0"
