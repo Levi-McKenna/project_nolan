@@ -2,5 +2,8 @@
 name = "encrypt"
 version = "0.1.0"
 edition = "2024"
+year.workspace = true
+authors.workspace = true
+license.workspace = true
 
 [dependencies]
