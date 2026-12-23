@@ -10,3 +10,7 @@ year = "2026"
 description = "Interactive and easy to use VPN to satisfy LAN requirements."
 repository = "https://github.com/Levi-McKenna/project_nolan"
 license = "GPL-3.0"
+
+[workspace.dependencies]
+ed25519-dalek = "3.0.0"
+rand = { version = "0.10.5", features = ["chacha"] }
