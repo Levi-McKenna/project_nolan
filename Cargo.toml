@@ -12,5 +12,5 @@ repository = "https://github.com/Levi-McKenna/project_nolan"
 license = "GPL-3.0"
 
 [workspace.dependencies]
-ed25519-dalek = "3.0.0"
+ed25519-dalek = {version = "3.0.0", features = ["rand_core"]}
 rand = { version = "0.10.5", features = ["chacha"] }
