@@ -1,28 +1,26 @@
 
-
 pub struct KeyPair<P, S> {
     pub pub_key: P,
     priv_key: S
 }
 
 
-pub trait Generate<R, P, S>
-        where R: rand::SeedableRng + rand::CryptoRng + ?Sized {
+pub trait Generate<P, S> {
 
-    fn try_generate<T: rand::TryRng + ?Sized>(
+    fn try_generate<R: rand::SeedableRng + rand::CryptoRng + ?Sized, T: rand::TryRng + ?Sized>(
         base_rng: &mut T
     ) -> Result<KeyPair<P, S>, <R as rand::TryRng>::Error>;
 
-    fn generate_from_seed(
+    fn generate_from_seed<R: rand::SeedableRng + rand::CryptoRng + ?Sized>(
         seed: <R as rand::SeedableRng>::Seed,
     ) -> KeyPair<P, S>;
 }
 
-impl<R> Generate<R, ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey> 
-    for KeyPair<ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey>
-    where R: rand::SeedableRng + rand::CryptoRng + ?Sized {
 
-    fn try_generate<T: rand::TryRng + ?Sized>(
+impl Generate<ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey> 
+    for KeyPair<ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey> {
+
+    fn try_generate<R: rand::SeedableRng + rand::CryptoRng + ?Sized, T: rand::TryRng + ?Sized>(
         base_rng: &mut T
     ) -> Result<KeyPair<ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey>, <R as rand::TryRng>::Error> {
         let mut rng = <R as rand::SeedableRng>::try_from_rng(base_rng).unwrap();
@@ -36,7 +34,7 @@ impl<R> Generate<R, ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey>
         })
     }
 
-    fn generate_from_seed(
+    fn generate_from_seed<R: rand::SeedableRng + rand::CryptoRng + ?Sized>(
         seed: <R as rand::SeedableRng>::Seed,
     ) -> KeyPair<ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey> {
         let mut rng = <R as rand::SeedableRng>::from_seed(seed);
@@ -51,11 +49,11 @@ impl<R> Generate<R, ed25519_dalek::VerifyingKey, ed25519_dalek::SigningKey>
     }
 }
 
-impl<R> Generate<R, x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret> 
-    for KeyPair<x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret>
-        where R: rand::SeedableRng + rand::CryptoRng + ?Sized {
 
-    fn try_generate<T: rand::TryRng + ?Sized>(
+impl Generate<x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret> 
+    for KeyPair<x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret> {
+
+    fn try_generate<R: rand::SeedableRng + rand::CryptoRng + ?Sized, T: rand::TryRng + ?Sized>(
         base_rng: &mut T
     ) -> Result<KeyPair<x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret>, <R as rand::TryRng>::Error> {
         let mut rng = <R as rand::SeedableRng>::try_from_rng(base_rng).unwrap();
@@ -69,7 +67,7 @@ impl<R> Generate<R, x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret>
         })
     }
 
-    fn generate_from_seed(
+    fn generate_from_seed<R: rand::SeedableRng + rand::CryptoRng + ?Sized>(
         seed: <R as rand::SeedableRng>::Seed,
     ) -> KeyPair<x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret> {
         let mut rng = <R as rand::SeedableRng>::from_seed(seed);
@@ -83,4 +81,3 @@ impl<R> Generate<R, x25519_dalek::PublicKey, x25519_dalek::EphemeralSecret>
         }
     }
 }
-
