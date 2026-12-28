@@ -1,10 +1,31 @@
+//! Simplified management of various keypairs from various different libraries, especially ones that
+//! are missing a [KeyPair] struct.
+//!
+//! This module is focused almost entirely on the [KeyPair] struct which houses both public and
+//! private keys for signing, encryption, and Diffie-Hellman key exchanges. Each custom trait
+//! implementation is concerned with a facet of its functionality.
+//!
+//! # Examples
+//!
+//! ```
+//! use ed25519_dalek::{VerifyingKey, SigningKey}
+//! use rand::rngs::{ChaCha20Rng, SysRng};
+//!
+//! // Generate a keypair for ed25519 with ChaCha20 as the CSPRNG and SysRng as a base seed
+//! // generator.
+//! let keypair = KeyPair<VerifyingKey, SigningKey>::try_generate::<ChaCha20Rng, SysRng>(&mut SysRng).unwrap();
+//! ```
 
+/// Simplified management of various keypairs from various different libraries, especially ones that
+/// are missing a [KeyPair] struct.
 pub struct KeyPair<P, S> {
     pub pub_key: P,
     priv_key: S
 }
 
 
+/// The [Generate] trait houses functionality for generating generic keypairs. Particularly
+/// implemented to the [KeyPair] struct.
 pub trait Generate<P, S> {
 
     fn try_generate<R: rand::SeedableRng + rand::CryptoRng + ?Sized, T: rand::TryRng + ?Sized>(
